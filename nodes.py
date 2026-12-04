@@ -107,7 +107,7 @@ def _make_overshoot_function(overshoot, seed):
             denoised = model(x, sigma * x.new_ones([x.shape[0]]),
                              **extra_args)
             s_over = overshoot_sigma(sigma, sigma_next, overshoot)
-            if s_over == 0.0:
+            if float(sigma_next) == 0.0:
                 x = denoised
             else:
                 v = (x - denoised) / sigma
@@ -298,6 +298,8 @@ class WarpSigmaScheduler:
     def make(self, model, scheduler, steps, denoise, curve,
              curve_strength):
         model_sampling = model.get_model_object("model_sampling")
+        if denoise <= 0.0:
+            return (torch.tensor([]),)
         if denoise < 1.0:
             total = int(steps / denoise)
             base = comfy.samplers.calculate_sigmas(

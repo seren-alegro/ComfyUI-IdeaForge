@@ -1,6 +1,6 @@
 [project]
 name = "comfyui-ideaforge"
-version = "0.1.8"
+version = "0.1.9"
 description = "Standalone samplers built from published mathematical concepts (overshooting, embedded-error guidance, Taylor expansion, schedule warping, density probing). Ideas referenced, implementations original."
 license = { text = "MIT" }
 

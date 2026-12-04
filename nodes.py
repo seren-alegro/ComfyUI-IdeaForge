@@ -55,8 +55,6 @@ def _run(model, positive, negative, latent_image, seed, cfg,
     if _expand5d:
         latent_samples = latent_samples.unsqueeze(2)
     noise = comfy.sample.prepare_noise(latent_samples, seed)
-    if _expand5d:
-        noise = noise.unsqueeze(2)
     sampler = comfy.samplers.KSAMPLER(sampler_function)
     print(f"[IdeaForge] {label}")
     samples = comfy.sample.sample_custom(
